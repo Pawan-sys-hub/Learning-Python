@@ -1,102 +1,147 @@
-import Image from "next/image";
+import {
+  ArrowRight,
+  BookOpenText,
+  Brain,
+  FolderGit2,
+  Headphones,
+  PlayCircle,
+  Terminal,
+} from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+import { Logo } from "@/components/layout/logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { PhaseTimeline } from "@/components/roadmap/phase-timeline";
+import { Button } from "@/components/ui/button";
+import { courseOutline, totalModules, totalProjects, totalTopics } from "@/lib/course-outline";
+import { siteConfig } from "@/lib/site";
+
+const features = [
+  {
+    icon: BookOpenText,
+    title: "Read",
+    text: "Short lessons in simple English, with small examples and common mistakes.",
+  },
+  {
+    icon: PlayCircle,
+    title: "Watch",
+    text: "A video for each lesson, with chapters and playback speed.",
+  },
+  {
+    icon: Headphones,
+    title: "Listen",
+    text: "Have any lesson read aloud while the current paragraph is highlighted.",
+  },
+  {
+    icon: Terminal,
+    title: "Run code",
+    text: "Run Python right in the browser and solve exercises with hidden tests.",
+  },
+  {
+    icon: Brain,
+    title: "Remember",
+    text: "Quizzes and spaced repetition bring back questions just before you forget.",
+  },
+  {
+    icon: FolderGit2,
+    title: "Build",
+    text: "Real projects with milestones, rubrics and a GitHub link for your portfolio.",
+  },
+];
+
+export default function LandingPage() {
+  const stats = [
+    { value: courseOutline.length, label: "phases" },
+    { value: totalModules, label: "modules" },
+    { value: totalTopics, label: "lessons" },
+    { value: totalProjects, label: "projects" },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-dvh">
+      <header className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+        <Logo />
+        <nav aria-label="Main" className="ml-auto flex items-center gap-1">
+          <Button asChild variant="ghost">
+            <Link href="/roadmap">Roadmap</Link>
+          </Button>
+          <ThemeToggle />
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      <main id="main">
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-96 max-w-3xl rounded-full bg-[#3776ab]/25 blur-3xl"
+          />
+          <div className="mx-auto max-w-4xl px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24">
+            <p className="mx-auto inline-flex rounded-full border border-[#ffd43b]/40 bg-brand-yellow/15 px-3 py-1 text-xs font-medium text-foreground">
+              12-month plan · 6 phases · built for self-learners
+            </p>
+            <h1 className="mt-6 text-4xl font-bold tracking-tight text-balance sm:text-6xl">
+              From <span className="text-primary">Python</span> to{" "}
+              <span className="relative whitespace-nowrap">
+                AI Engineer
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 -bottom-1 h-1.5 rounded-full bg-brand-yellow"
+                />
+              </span>{" "}
+              in 12 months
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
+              {siteConfig.description}
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg" className="h-11 px-5 text-base">
+                <Link href="/roadmap">
+                  Start learning <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
+            <dl className="mx-auto mt-14 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-4">
+              {stats.map((s) => (
+                <div key={s.label} className="rounded-xl border bg-card px-3 py-4">
+                  <dt className="text-xs text-muted-foreground uppercase">{s.label}</dt>
+                  <dd className="mt-1 text-2xl font-semibold">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section aria-labelledby="roadmap-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="roadmap-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            The roadmap
+          </h2>
+          <p className="mt-2 mb-8 max-w-prose text-muted-foreground">
+            Six phases. Each one builds on the last. Pick a phase to see what is inside.
+          </p>
+          <PhaseTimeline />
+        </section>
+
+        <section
+          aria-labelledby="features-heading"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6"
+        >
+          <h2 id="features-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Every topic, five ways to learn it
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="rounded-xl border bg-card p-5">
+                <Icon className="size-6 text-primary" aria-hidden />
+                <h3 className="mt-3 font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="mx-auto max-w-6xl border-t px-4 py-8 text-sm text-muted-foreground sm:px-6">
+        © {new Date().getFullYear()} {siteConfig.name}
       </footer>
     </div>
   );

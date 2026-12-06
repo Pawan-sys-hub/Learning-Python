@@ -1,0 +1,11 @@
+// Prisma schema for AI Engineering Academy (MySQL 8).
+// Models are added in build-phase 2. The connection string comes only from .env.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
